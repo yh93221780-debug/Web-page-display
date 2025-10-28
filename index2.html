@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MP4 背景 Banner</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {background:#000;}
+
+    .banner {
+      position: relative;
+      width: 100%;     /* 宽度自适应屏幕 */
+      height: 920px;   /* 固定高度 */
+      overflow: hidden;
+      margin: 0 auto;
+      background-color: #000;   /* 防止加载空白背景 */
+    }
+
+    .banner video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;    /* 保持比例，裁剪超出部分 */
+      object-position: center;
+      z-index: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);  /* 半透明黑色遮罩 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .overlay h1 {
+      color: #fff;
+      font-size: 48px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <!-- 这里放你的 MP4 视频 -->
+    <!-- 确保 MP4 文件与 HTML 文件在同一目录，或者指定正确路径 -->
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="video48m.mp4" type="video/mp4">
+      <!-- 如果浏览器不支持 MP4 格式，可以放回退的格式 -->
+      <source src="background-video.webm" type="video/webm">
+      <!-- 如果两种格式都不支持，可以显示一个提示文本 -->
+      您的浏览器不支持 HTML5 视频，请使用现代浏览器查看本页面。
+    </video>
+
+    <!-- 半透明遮罩层 + 居中显示文字 -->
+    <div class="overlay">
+      <h1>Dalian Daping Oil Chemicals Co. Ltd.</h1>
+    </div>
+  </div>
+</body>
+</html>
